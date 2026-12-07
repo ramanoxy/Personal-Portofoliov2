@@ -59,19 +59,19 @@ export function buildContributionWeeks(days: ContributionDay[]): {
   return { weeks, monthLabels, total }
 }
 
-export function generateFallbackContributions(): ContributionDay[] {
+export function generateFallbackContributions(year = new Date().getFullYear()): ContributionDay[] {
   const days: ContributionDay[] = []
-  const today = new Date()
-  const totalDays = 52 * 7
+  const start = new Date(Date.UTC(year, 0, 1))
+  const end = new Date(Date.UTC(year, 11, 31))
 
-  for (let i = totalDays - 1; i >= 0; i--) {
-    const d = new Date(today)
-    d.setDate(today.getDate() - i)
+  let idx = 0
+  for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
     const iso = d.toISOString().slice(0, 10)
-    const seed = (i * 17 + (i % 7) * 13) % 19
+    const seed = (idx * 17 + (idx % 7) * 13) % 19
     const level = (seed < 7 ? 0 : seed < 12 ? 1 : seed < 15 ? 2 : seed < 18 ? 3 : 4) as 0 | 1 | 2 | 3 | 4
     const count = level === 0 ? 0 : level * 2 + (seed % 3)
     days.push({ date: iso, count, level })
+    idx += 1
   }
   return days
 }

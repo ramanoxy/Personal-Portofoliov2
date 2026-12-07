@@ -37,10 +37,10 @@ describe('GitHub Activity helpers & component', () => {
       globalThis.fetch = vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({
-          total: { lastYear: 1212 },
+          total: { '2026': 1212 },
           contributions: [
-            { date: '2026-01-04', count: 4, level: 2 },
-            { date: '2026-01-05', count: 8, level: 4 }
+            { date: '2026-01-01', count: 4, level: 2 },
+            { date: '2026-12-31', count: 8, level: 4 }
           ]
         })
       }) as unknown as typeof fetch
@@ -50,16 +50,19 @@ describe('GitHub Activity helpers & component', () => {
       globalThis.fetch = originalFetch
     })
 
-    it('renders fetched contribution total and heatmap cells', async () => {
+    it('renders fetched Jan-Dec contribution total and square heatmap cells', async () => {
       const wrapper = mount(GitHubActivity, {
         props: {
-          githubUrl: 'https://github.com/ramanoxy'
+          githubUrl: 'https://github.com/ramanoxy',
+          year: 2026
         }
       })
 
       await flushPromises()
-      expect(wrapper.text()).toContain('1,212 contributions in the last year')
-      expect(wrapper.findAll('[data-testid="gh-cell"]').length).toBeGreaterThanOrEqual(2)
+      expect(wrapper.text()).toContain('1,212 contributions in 2026')
+      const cells = wrapper.findAll('[data-testid="gh-cell"]')
+      expect(cells.length).toBeGreaterThanOrEqual(2)
+      expect(cells[0].classes()).toContain('rounded-[2px]')
     })
   })
 })
