@@ -17,7 +17,7 @@ describe('Home components', () => {
 
     const btn = wrapper.find('button[data-testid="avatar-reveal-btn"]')
     expect(btn.attributes('aria-pressed')).toBe('false')
-    expect(btn.classes()).toContain('h-28')
+    expect(btn.classes()).toContain('sm:h-32')
     expect(wrapper.text()).toContain('Available for work')
     expect(wrapper.find('[data-testid="pixel-transition-grid"]').exists()).toBe(false)
 

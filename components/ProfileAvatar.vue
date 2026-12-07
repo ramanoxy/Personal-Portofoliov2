@@ -41,7 +41,7 @@ onUnmounted(() => {
       data-testid="avatar-reveal-btn"
       :aria-pressed="isRevealed ? 'true' : 'false'"
       :aria-label="isRevealed ? `Hide real photo of ${alt}` : `Reveal real photo of ${alt}`"
-      class="group relative h-28 w-28 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-neutral-100 transition-transform duration-300 ease-out hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0ea5e9] motion-reduce:transition-none motion-reduce:hover:scale-100 sm:h-32 sm:w-32 dark:border-neutral-800 dark:bg-neutral-900"
+      class="group relative h-20 w-20 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-neutral-100 transition-transform duration-300 ease-out hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0ea5e9] motion-reduce:transition-none motion-reduce:hover:scale-100 sm:h-32 sm:w-32 dark:border-neutral-800 dark:bg-neutral-900"
       @click="toggleReveal"
     >
       <img
