@@ -89,12 +89,5 @@ function scrollToTop() {
         </div>
       </div>
     </div>
-
-    <ContactPopover
-      :email="profile.socialLinks.email"
-      :linkedin-url="profile.socialLinks.linkedin"
-      :schedule-url="profile.socialLinks.scheduleUrl"
-      :cta-label="`Work with ${profile.name.split(' ')[0]}`"
-    />
   </footer>
 </template>
