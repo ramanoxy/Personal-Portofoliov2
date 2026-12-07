@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, reactive } from 'vue'
+import { Code2 } from 'lucide-vue-next'
 import type { TechStackItem } from '~/utils/content'
+import { getTechLogoUrl } from '~/utils/techIcons'
 
 const props = defineProps<{
   items: TechStackItem[]
 }>()
+
+const failedIcons = reactive<Record<string, boolean>>({})
 
 const firstRow = computed(() => {
   const half = Math.ceil(props.items.length / 2)
@@ -16,6 +20,10 @@ const secondRow = computed(() => {
   const rest = props.items.slice(half)
   return rest.length > 0 ? rest : firstRow.value
 })
+
+function logoUrl(name: string): string {
+  return getTechLogoUrl(name)
+}
 </script>
 
 <template>
@@ -25,10 +33,18 @@ const secondRow = computed(() => {
         <span
           v-for="item in firstRow"
           :key="`r1-${loop}-${item.name}`"
-          class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-dashed border-neutral-300 px-3 py-1.5 text-xs font-medium text-neutral-700 dark:border-neutral-800 dark:text-neutral-300"
+          class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-dashed border-neutral-300 px-3 py-1.5 text-xs font-medium text-neutral-700 dark:border-neutral-800 dark:text-neutral-300"
         >
-          <span class="h-1.5 w-1.5 rounded-full bg-[#0ea5e9]" aria-hidden="true" />
-          {{ item.name }}
+          <img
+            v-if="logoUrl(item.name) && !failedIcons[item.name]"
+            :src="logoUrl(item.name)"
+            :alt="`${item.name} logo`"
+            class="h-3.5 w-3.5 shrink-0 object-contain"
+            loading="lazy"
+            @error="failedIcons[item.name] = true"
+          />
+          <Code2 v-else class="h-3.5 w-3.5 shrink-0 text-[#0ea5e9]" aria-hidden="true" />
+          <span>{{ item.name }}</span>
         </span>
       </template>
     </div>
@@ -38,10 +54,18 @@ const secondRow = computed(() => {
         <span
           v-for="item in secondRow"
           :key="`r2-${loop}-${item.name}`"
-          class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-dashed border-neutral-300 px-3 py-1.5 text-xs font-medium text-neutral-700 dark:border-neutral-800 dark:text-neutral-300"
+          class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-dashed border-neutral-300 px-3 py-1.5 text-xs font-medium text-neutral-700 dark:border-neutral-800 dark:text-neutral-300"
         >
-          <span class="h-1.5 w-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600" aria-hidden="true" />
-          {{ item.name }}
+          <img
+            v-if="logoUrl(item.name) && !failedIcons[item.name]"
+            :src="logoUrl(item.name)"
+            :alt="`${item.name} logo`"
+            class="h-3.5 w-3.5 shrink-0 object-contain"
+            loading="lazy"
+            @error="failedIcons[item.name] = true"
+          />
+          <Code2 v-else class="h-3.5 w-3.5 shrink-0 text-[#0ea5e9]" aria-hidden="true" />
+          <span>{{ item.name }}</span>
         </span>
       </template>
     </div>
