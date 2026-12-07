@@ -48,8 +48,13 @@ const highlightStats = computed(() => {
 
               <div class="min-w-0 flex-1">
                 <h1 class="text-base font-bold tracking-tight leading-snug text-neutral-900 sm:text-2xl dark:text-neutral-50">
-                  {{ profile.name }}
-                  <UiIcon name="badge-check" icon-class="ml-1 inline-block h-4 w-4 -translate-y-0.5 text-[#0ea5e9] sm:h-5 sm:w-5" aria-label="Verified profile" />
+                  <span>{{ profile.name }}</span>
+                  <UiIcon
+                    name="badge-check"
+                    class="ml-1 inline-flex align-[-0.18em]"
+                    icon-class="h-4 w-4 text-[#0ea5e9] sm:h-5 sm:w-5"
+                    aria-label="Verified profile"
+                  />
                 </h1>
                 <p class="mt-1 text-xs leading-relaxed text-neutral-500 sm:text-sm dark:text-neutral-400">
                   {{ profile.tagline }}
@@ -113,17 +118,18 @@ const highlightStats = computed(() => {
             <!-- Highlight Stat Cards -->
             <div
               v-if="highlightStats.length"
-              class="grid grid-cols-3 gap-2 pt-4 sm:gap-3"
+              class="grid grid-cols-3 items-stretch gap-2 pt-4 sm:gap-3"
             >
               <Tilt
                 v-for="stat in highlightStats"
                 :key="stat.label"
                 :max-tilt="8"
                 :perspective="800"
+                class="h-full"
               >
-                <TiltContent>
+                <TiltContent class="h-full">
                   <div
-                    class="h-full rounded-xl border border-neutral-200 bg-white p-3 transition-colors hover:border-neutral-400 sm:p-4 dark:border-neutral-800 dark:bg-[#0a0a0a] dark:hover:border-neutral-600"
+                    class="flex h-full flex-col justify-between rounded-xl border border-neutral-200 bg-white p-2.5 transition-colors hover:border-neutral-400 sm:p-4 dark:border-neutral-800 dark:bg-[#0a0a0a] dark:hover:border-neutral-600"
                   >
                     <p class="text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl dark:text-neutral-50">
                       <template v-if="stat.value.endsWith('+')">
@@ -133,7 +139,7 @@ const highlightStats = computed(() => {
                         {{ stat.value }}
                       </template>
                     </p>
-                    <p class="mt-1 text-[11px] leading-snug text-neutral-500 sm:text-xs dark:text-neutral-400">
+                    <p class="mt-1 whitespace-nowrap text-[10px] leading-snug text-neutral-500 sm:text-xs dark:text-neutral-400">
                       {{ stat.label }}
                     </p>
                   </div>
