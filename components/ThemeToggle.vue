@@ -1,0 +1,31 @@
+<script setup lang="ts">
+import { Sun, Moon } from 'lucide-vue-next'
+
+const colorMode = useColorMode()
+const mounted = ref(false)
+
+onMounted(() => {
+  mounted.value = true
+})
+
+const isDark = computed(() => colorMode.value === 'dark')
+
+function toggleTheme() {
+  colorMode.preference = isDark.value ? 'light' : 'dark'
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+    class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 text-neutral-600 transition-colors hover:border-neutral-400 hover:text-neutral-900 dark:border-neutral-800 dark:text-neutral-400 dark:hover:border-neutral-600 dark:hover:text-neutral-100"
+    @click="toggleTheme"
+  >
+    <template v-if="mounted">
+      <Sun v-if="isDark" class="h-4 w-4" />
+      <Moon v-else class="h-4 w-4" />
+    </template>
+    <span v-else class="h-4 w-4" />
+  </button>
+</template>
