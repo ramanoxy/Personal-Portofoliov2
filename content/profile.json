@@ -1,21 +1,22 @@
 {
-  "name": "Alex Pratama",
-  "monogram": "AP",
-  "tagline": "Fullstack Web Developer · UI Systems · Cloud Architecture",
-  "headline": "I Build, Ship & Scale Web Products.",
-  "availabilityText": "Available for work",
+  "name": "Alif Fathi",
+  "monogram": "AFARS",
+  "tagline": "Informatics Student · Full-Stack Web Developer · AI Enthusiast",
+  "headline": "Bridging the gap between robust Backend systems and sleek Frontend designs, enhanced with the power of Artificial Intelligence.",
+  "availabilityText": "Open to internships & collaborations",
   "isAvailable": true,
   "bio": [
-    "I'm a fullstack developer focused on crafting fast, minimalist, and maintainable web applications from database schema to polished interface.",
-    "Over the past few years I've built SaaS dashboards, internal tools, and high-conversion marketing sites using Vue, Nuxt, TypeScript, Node.js, and PostgreSQL."
+    "Saya adalah Alif Fathi Athallah Ramadhan Sya'roni, seorang mahasiswa Informatika yang memiliki passion kuat dalam ranah full-stack web development.",
+    "Fokus utama saya terpusat pada pembangunan aplikasi web yang tangguh, responsif, dan mudah diakses, sembari terus memperkuat dasar-dasar ilmu komputer dan rekayasa perangkat lunak. Saya juga aktif mengeksplorasi integrasi Artificial Intelligence guna menciptakan aplikasi yang lebih interaktif dan cerdas.",
+    "Melalui berbagai proyek praktis dan mandiri, saya selalu berusaha menerapkan pendekatan berbasis solusi: memahami kebutuhan pengguna, merancang antarmuka yang intuitif, serta menulis kode yang bersih, terstruktur, dan terukur."
   ],
   "avatarStylized": "/images/avatar-stylized.svg",
   "avatarPhoto": "/images/avatar-photo.svg",
-  "resumeUrl": "/resume.pdf",
+  "resumeUrl": "",
   "socialLinks": {
-    "github": "https://github.com/your-username",
-    "linkedin": "https://linkedin.com/in/your-username",
-    "email": "hello@example.com",
-    "scheduleUrl": "https://cal.com/your-username"
+    "github": "https://github.com/ramanoxy",
+    "linkedin": "https://www.linkedin.com/in/alif-fathi-athallah-ramadhan-sya-roni-34b89b364/",
+    "email": "",
+    "scheduleUrl": ""
   }
 }

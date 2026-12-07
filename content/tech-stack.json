@@ -1,18 +1,15 @@
 {
   "items": [
-    { "name": "Vue 3", "category": "Frontend", "order": 1 },
-    { "name": "Nuxt 3", "category": "Frontend", "order": 2 },
-    { "name": "TypeScript", "category": "Frontend", "order": 3 },
-    { "name": "Tailwind CSS", "category": "Frontend", "order": 4 },
-    { "name": "Node.js", "category": "Backend", "order": 5 },
-    { "name": "Express / Nitro", "category": "Backend", "order": 6 },
-    { "name": "Laravel", "category": "Backend", "order": 7 },
-    { "name": "PostgreSQL", "category": "Database", "order": 8 },
-    { "name": "Redis", "category": "Database", "order": 9 },
-    { "name": "Supabase", "category": "Database", "order": 10 },
-    { "name": "Docker", "category": "DevOps", "order": 11 },
-    { "name": "Git & GitHub", "category": "Tools", "order": 12 },
-    { "name": "Vitest", "category": "Tools", "order": 13 },
-    { "name": "Vercel", "category": "DevOps", "order": 14 }
+    { "name": "Nuxt 4", "category": "Frontend", "order": 1 },
+    { "name": "Vue.js 3", "category": "Frontend", "order": 2 },
+    { "name": "Tailwind CSS", "category": "Frontend", "order": 3 },
+    { "name": "HTML5", "category": "Frontend", "order": 4 },
+    { "name": "Bootstrap", "category": "Frontend", "order": 5 },
+    { "name": "Laravel", "category": "Backend", "order": 6 },
+    { "name": "PHP", "category": "Backend", "order": 7 },
+    { "name": "JavaScript", "category": "Frontend", "order": 8 },
+    { "name": "Python", "category": "Backend", "order": 9 },
+    { "name": "MySQL", "category": "Database", "order": 10 },
+    { "name": "UI/UX Design", "category": "Tools", "order": 11 }
   ]
 }

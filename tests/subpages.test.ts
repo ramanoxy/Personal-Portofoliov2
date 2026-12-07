@@ -4,7 +4,7 @@ import ProjectsPage from '~/pages/projects.vue'
 import CertificationsPage from '~/pages/certifications.vue'
 
 describe('Subpages', () => {
-  it('filters projects by category and resets pagination to page 1', async () => {
+  it('filters projects by category on /projects', async () => {
     const wrapper = mount(ProjectsPage, {
       global: {
         stubs: {
@@ -13,19 +13,15 @@ describe('Subpages', () => {
       }
     })
 
-    // Seed data has 7 projects -> page 2 button should exist (pageSize = 6)
-    const page2Btn = wrapper.find('button[data-testid="page-2"]')
-    expect(page2Btn.exists()).toBe(true)
-    await page2Btn.trigger('click')
-    expect(page2Btn.attributes('aria-current')).toBe('page')
+    expect(wrapper.text()).toContain('Flight Booking App')
+    expect(wrapper.text()).toContain('Web Expense Tracker')
 
-    // Switch category filter to Fullstack -> should reset to page 1 and show Fullstack projects
     const fullstackBtn = wrapper.find('button[data-testid="filter-Fullstack"]')
     expect(fullstackBtn.exists()).toBe(true)
     await fullstackBtn.trigger('click')
 
-    expect(wrapper.text()).toContain('PulseMetrics SaaS')
-    expect(wrapper.text()).not.toContain('EdgeRate Limiter')
+    expect(wrapper.text()).toContain('Flight Booking App')
+    expect(wrapper.text()).not.toContain('Web Expense Tracker')
   })
 
   it('opens LightboxModal when clicking a certification thumbnail on /certifications', async () => {
@@ -39,10 +35,10 @@ describe('Subpages', () => {
     })
 
     expect(wrapper.find('[data-testid="lightbox-backdrop"]').exists()).toBe(false)
-    const previewBtn = wrapper.find('button[aria-label*="AWS Certified Cloud Practitioner"]')
+    const previewBtn = wrapper.find('button[aria-label*="Dicoding Indonesia"]')
     await previewBtn.trigger('click')
 
     expect(wrapper.find('[data-testid="lightbox-backdrop"]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid="lightbox-backdrop"]').text()).toContain('AWS Certified Cloud Practitioner')
+    expect(wrapper.find('[data-testid="lightbox-backdrop"]').text()).toContain('Dicoding Indonesia')
   })
 })

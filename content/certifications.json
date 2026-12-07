@@ -1,40 +1,67 @@
 {
   "items": [
     {
-      "title": "AWS Certified Cloud Practitioner",
-      "issuer": "Amazon Web Services",
-      "date": "2024",
-      "credentialUrl": "https://aws.amazon.com/verification",
+      "title": "Dicoding Indonesia — Belajar Dasar AI",
+      "issuer": "Dicoding Indonesia",
+      "date": "09 Oktober 2025",
+      "credentialUrl": "https://dicoding.com/certificates/07Z6J0ODJXQR",
       "image": "/images/cert-placeholder.svg",
       "featured": true,
       "order": 1
     },
     {
-      "title": "Meta Full-Stack Engineer Specialization",
-      "issuer": "Coursera · Meta",
-      "date": "2023",
-      "credentialUrl": "https://coursera.org/verify",
+      "title": "RevoU Coding Camp — Intro to Software Engineering",
+      "issuer": "RevoU",
+      "date": "26 September 2025",
+      "credentialUrl": "",
       "image": "/images/cert-placeholder.svg",
       "featured": true,
       "order": 2
     },
     {
-      "title": "PostgreSQL Performance & Indexing",
-      "issuer": "DataCamp",
-      "date": "2023",
-      "credentialUrl": "https://datacamp.com/verify",
+      "title": "Dibimbing — Web Development Series 13.0",
+      "issuer": "Dibimbing.id",
+      "date": "23 - 24 Februari 2026",
+      "credentialUrl": "",
       "image": "/images/cert-placeholder.svg",
       "featured": false,
       "order": 3
     },
     {
-      "title": "TypeScript Advanced Patterns",
-      "issuer": "Total TypeScript",
-      "date": "2022",
+      "title": "GDGoC Widyatama University — Study Jam 1.0",
+      "issuer": "GDGoC Widyatama University",
+      "date": "2026",
       "credentialUrl": "",
       "image": "/images/cert-placeholder.svg",
       "featured": false,
       "order": 4
+    },
+    {
+      "title": "GSA Tech Talk: NotebookLM — Committee 1.0",
+      "issuer": "Google Student Ambassador",
+      "date": "23 May 2026",
+      "credentialUrl": "",
+      "image": "/images/cert-placeholder.svg",
+      "featured": false,
+      "order": 5
+    },
+    {
+      "title": "GSA Tech Talk: Stitch & Antigravity — Committee 2.0",
+      "issuer": "Google Student Ambassador",
+      "date": "14 Juni 2026",
+      "credentialUrl": "",
+      "image": "/images/cert-placeholder.svg",
+      "featured": false,
+      "order": 6
+    },
+    {
+      "title": "Novo Club Batch 4 — Group Project Completion",
+      "issuer": "Novo Club & Globerse",
+      "date": "2026",
+      "credentialUrl": "",
+      "image": "/images/cert-placeholder.svg",
+      "featured": false,
+      "order": 7
     }
   ]
 }

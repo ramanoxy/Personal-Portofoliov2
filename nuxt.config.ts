@@ -15,10 +15,13 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      title: 'Minimalist Fullstack Portfolio',
+      title: "Alif Fathi | Full-Stack Developer & Informatics Student",
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Fullstack Web Developer Portfolio — Minimalist, fast, and clean.' }
+        {
+          name: 'description',
+          content: "Personal portfolio of Alif Fathi Athallah Ramadhan Sya'roni - Informatics student, Full-stack Web Developer, and AI enthusiast."
+        }
       ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

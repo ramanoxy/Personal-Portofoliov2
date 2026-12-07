@@ -1,28 +1,36 @@
 {
   "items": [
     {
-      "role": "Senior Fullstack Developer",
-      "company": "Studio Digital Nusantara",
-      "period": "2024 — Present",
-      "location": "Remote · Full-time",
-      "description": "Leading architecture and delivery of multi-tenant SaaS web apps using Vue 3, Nuxt, TypeScript, and PostgreSQL.",
+      "role": "Committee — Google Student Ambassador 2.0",
+      "company": "Universitas Tiga Serangkai",
+      "period": "Jun 2026",
+      "location": "GSA Tech Talk: Stitch & Antigravity",
+      "description": "Panitia penyelenggara sesi GSA Tech Talk bertema Crafting Your Dream Web with Stitch & Antigravity.",
       "order": 1
     },
     {
-      "role": "Fullstack Web Developer",
-      "company": "Karya Cloud Labs",
-      "period": "2022 — 2024",
-      "location": "Jakarta · Hybrid",
-      "description": "Built REST & GraphQL APIs, automated CI/CD pipelines, and reduced dashboard bundle size by 38%.",
+      "role": "Committee — Google Student Ambassador 1.0",
+      "company": "Universitas Tiga Serangkai",
+      "period": "May 2026",
+      "location": "GSA Tech Talk: NotebookLM",
+      "description": "Panitia penyelenggara sesi GSA Tech Talk bertema Mastering Your Docs With NotebookLM.",
       "order": 2
     },
     {
-      "role": "Frontend Engineer",
-      "company": "PixelCraft Agency",
-      "period": "2020 — 2022",
-      "location": "Bandung · On-site",
-      "description": "Developed responsive landing pages, design systems, and interactive e-commerce storefronts.",
+      "role": "Member & Study Jam Participant",
+      "company": "GDGoC Widyatama University",
+      "period": "2025 — 2026",
+      "location": "Study Jam 1.0",
+      "description": "Aktif berpartisipasi dalam komunitas Google Developer Groups on Campus untuk memperkuat fundamental rekayasa perangkat lunak.",
       "order": 3
+    },
+    {
+      "role": "Group Project Participant",
+      "company": "Novo Club Batch 4 · Globerse",
+      "period": "2026",
+      "location": "Team Collaboration",
+      "description": "Menyelesaikan proyek kolaborasi tim pada program Novo Club Batch 4.",
+      "order": 4
     }
   ]
 }
