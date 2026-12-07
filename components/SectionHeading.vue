@@ -11,12 +11,9 @@ defineProps<{
 
 <template>
   <div :id="id" class="mb-6 flex items-center justify-between gap-4">
-    <div class="flex items-center gap-2.5">
-      <span class="h-4 w-1 rounded-full bg-[#0ea5e9]" aria-hidden="true" />
-      <h2 class="text-lg font-bold tracking-tight text-neutral-900 sm:text-xl dark:text-neutral-50">
-        {{ title }}
-      </h2>
-    </div>
+    <h2 class="font-mono text-sm font-bold uppercase tracking-[0.14em] text-neutral-900 sm:text-base dark:text-neutral-100">
+      {{ title }}
+    </h2>
     <NuxtLink
       v-if="actionLabel && actionTo"
       :to="actionTo"
