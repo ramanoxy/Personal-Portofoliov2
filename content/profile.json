@@ -10,9 +10,14 @@
     "My primary focus is building resilient, responsive, and accessible web applications while continuously strengthening my foundations in computer science and software engineering. I also actively explore Artificial Intelligence integration to create more interactive and intelligent applications.",
     "Through practical and independent projects, I consistently apply a solution-oriented approach: understanding user needs, designing intuitive interfaces, and writing clean, well-structured, and scalable code."
   ],
+  "highlights": [
+    { "value": "3+", "label": "Featured Projects" },
+    { "value": "7+", "label": "Certificates" },
+    { "value": "11+", "label": "Tech Stacks" }
+  ],
   "avatarStylized": "/images/avatar-stylized.svg",
   "avatarPhoto": "/images/avatar-photo.svg",
-  "resumeUrl": "",
+  "resumeUrl": "/resume.pdf",
   "socialLinks": {
     "github": "https://github.com/ramanoxy",
     "linkedin": "https://www.linkedin.com/in/alif-fathi-athallah-ramadhan-sya-roni-34b89b364/",

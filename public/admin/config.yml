@@ -23,6 +23,12 @@ collections:
           - { label: "Availability Text", name: "availabilityText", widget: "string" }
           - { label: "Available for Work", name: "isAvailable", widget: "boolean", default: true }
           - { label: "About Bio (Paragraphs)", name: "bio", widget: "list", field: { label: "Paragraph", name: "paragraph", widget: "text" } }
+          - label: "Highlight Stats"
+            name: "highlights"
+            widget: "list"
+            fields:
+              - { label: "Value (e.g. 3+)", name: "value", widget: "string" }
+              - { label: "Label", name: "label", widget: "string" }
           - { label: "Stylized Avatar", name: "avatarStylized", widget: "image" }
           - { label: "Real Photo Avatar", name: "avatarPhoto", widget: "image" }
           - { label: "Resume URL", name: "resumeUrl", widget: "string", required: false }

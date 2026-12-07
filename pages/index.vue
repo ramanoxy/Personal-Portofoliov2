@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { ArrowRight, Github, Linkedin, Mail, FileText, BadgeCheck } from 'lucide-vue-next'
+import { ArrowRight, ChevronRight, Github, Linkedin, Mail, BadgeCheck } from 'lucide-vue-next'
 import { Fade } from '@animate-ui/vue/primitives/effects/fade'
 import { Slide } from '@animate-ui/vue/primitives/effects/slide'
 import { getPortfolioContent, type CertificationItem } from '~/utils/content'
@@ -51,24 +51,23 @@ const activeCert = ref<CertificationItem | null>(null)
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              :href="profile.resumeUrl || '/resume.pdf'"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-neutral-900"
+            >
+              <span>View Resume</span>
+              <ChevronRight class="h-3.5 w-3.5" />
+            </a>
+
             <NuxtLink
               to="/projects"
-              class="inline-flex items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-neutral-900"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 px-3.5 py-2 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:text-neutral-300"
             >
               <span>Explore Projects</span>
               <ArrowRight class="h-3.5 w-3.5" />
             </NuxtLink>
-
-            <a
-              v-if="profile.resumeUrl"
-              :href="profile.resumeUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 px-3.5 py-2 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:text-neutral-300"
-            >
-              <FileText class="h-3.5 w-3.5" />
-              <span>Resume</span>
-            </a>
 
             <div class="flex items-center gap-2 pl-1">
               <a
@@ -99,6 +98,30 @@ const activeCert = ref<CertificationItem | null>(null)
               >
                 <Mail class="h-4 w-4" />
               </a>
+            </div>
+          </div>
+
+          <!-- Highlight Stat Cards -->
+          <div
+            v-if="profile.highlights.length"
+            class="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-3"
+          >
+            <div
+              v-for="stat in profile.highlights"
+              :key="stat.label"
+              class="rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#0a0a0a]"
+            >
+              <p class="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50">
+                <template v-if="stat.value.endsWith('+')">
+                  <span>{{ stat.value.slice(0, -1) }}</span><span class="text-[#0ea5e9]">+</span>
+                </template>
+                <template v-else>
+                  {{ stat.value }}
+                </template>
+              </p>
+              <p class="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                {{ stat.label }}
+              </p>
             </div>
           </div>
         </section>

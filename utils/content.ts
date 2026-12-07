@@ -11,6 +11,11 @@ export interface SocialLinks {
   scheduleUrl: string
 }
 
+export interface HighlightStat {
+  value: string
+  label: string
+}
+
 export interface ProfileData {
   name: string
   monogram: string
@@ -19,6 +24,7 @@ export interface ProfileData {
   availabilityText: string
   isAvailable: boolean
   bio: string[]
+  highlights: HighlightStat[]
   avatarStylized: string
   avatarPhoto: string
   resumeUrl: string
@@ -102,6 +108,14 @@ export function normalizeProfile(raw: Record<string, unknown> = {}): ProfileData
         : 'Available for work',
     isAvailable: typeof raw.isAvailable === 'boolean' ? raw.isAvailable : true,
     bio: Array.isArray(raw.bio) ? raw.bio.filter((p): p is string => typeof p === 'string') : [],
+    highlights: Array.isArray(raw.highlights)
+      ? raw.highlights
+          .filter((h): h is Record<string, unknown> => Boolean(h && typeof h === 'object'))
+          .map((h) => ({
+            value: typeof h.value === 'string' ? h.value : '',
+            label: typeof h.label === 'string' ? h.label : ''
+          }))
+      : [],
     avatarStylized:
       typeof raw.avatarStylized === 'string' && raw.avatarStylized.trim()
         ? raw.avatarStylized

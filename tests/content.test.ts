@@ -56,6 +56,7 @@ describe('content helpers', () => {
     const profile = normalizeProfile({ name: 'Alex' })
     expect(profile.name).toBe('Alex')
     expect(profile.monogram).toBe('AL')
+    expect(profile.highlights).toEqual([])
     expect(profile.socialLinks).toEqual({ github: '', linkedin: '', email: '', scheduleUrl: '' })
 
     const projects = normalizeProjects([{ title: 'Minimal', summary: 'Test' }])
