@@ -21,8 +21,10 @@ describe('Home components', () => {
     expect(wrapper.text()).toContain('Available for work')
     expect(wrapper.find('[data-testid="pixel-transition-grid"]').exists()).toBe(false)
 
+    expect(wrapper.text()).not.toContain('Tap to reveal')
     await btn.trigger('click')
     expect(btn.attributes('aria-pressed')).toBe('true')
+    expect(wrapper.text()).not.toContain('Revealed')
     expect(wrapper.find('[data-testid="pixel-transition-grid"]').exists()).toBe(true)
   })
 
