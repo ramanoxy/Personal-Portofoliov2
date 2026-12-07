@@ -8,6 +8,7 @@ export interface SocialLinks {
   github: string
   linkedin: string
   email: string
+  whatsapp: string
   scheduleUrl: string
 }
 
@@ -129,6 +130,7 @@ export function normalizeProfile(raw: Record<string, unknown> = {}): ProfileData
       github: typeof social.github === 'string' ? social.github : '',
       linkedin: typeof social.linkedin === 'string' ? social.linkedin : '',
       email: typeof social.email === 'string' ? social.email : '',
+      whatsapp: typeof social.whatsapp === 'string' ? social.whatsapp : '',
       scheduleUrl: typeof social.scheduleUrl === 'string' ? social.scheduleUrl : ''
     }
   }
@@ -215,6 +217,16 @@ export function paginateItems<T>(
     totalPages,
     currentPage
   }
+}
+
+export function buildWhatsappUrl(raw: string): string {
+  const trimmed = raw.trim()
+  if (!trimmed) return ''
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed
+  const digits = trimmed.replace(/\D/g, '')
+  if (!digits) return ''
+  const normalized = digits.startsWith('0') ? `62${digits.slice(1)}` : digits
+  return `https://wa.me/${normalized}`
 }
 
 export function getPortfolioContent(): PortfolioContent {

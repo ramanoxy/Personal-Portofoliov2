@@ -61,39 +61,39 @@ const highlightStats = computed(() => {
               {{ profile.headline }}
             </p>
 
-            <div class="flex flex-wrap items-center gap-3 pt-1">
+            <div class="flex flex-nowrap items-center gap-2 pt-1 sm:gap-3">
               <Magnetic :strength="0.12" :range="45" :only-on-hover="true" :spring-options="{ stiffness: 140, damping: 20 }">
                 <a
                   :href="profile.resumeUrl || '/resume.pdf'"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-4 py-2 text-xs font-medium text-white transition-opacity duration-200 hover:opacity-90 dark:bg-white dark:text-neutral-900"
+                  class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-neutral-900 px-3 py-1.5 text-[11px] font-medium text-white transition-opacity duration-200 hover:opacity-90 sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs dark:bg-white dark:text-neutral-900"
                 >
                   <span>View Resume</span>
-                  <ChevronRight class="h-3.5 w-3.5" />
+                  <ChevronRight class="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 </a>
               </Magnetic>
 
               <Magnetic :strength="0.12" :range="45" :only-on-hover="true" :spring-options="{ stiffness: 140, damping: 20 }">
                 <NuxtLink
                   to="/projects"
-                  class="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 px-3.5 py-2 text-xs font-medium text-neutral-700 transition-colors duration-200 hover:border-neutral-400 dark:border-neutral-800 dark:text-neutral-300"
+                  class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-neutral-200 px-2.5 py-1.5 text-[11px] font-medium text-neutral-700 transition-colors duration-200 hover:border-neutral-400 sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-xs dark:border-neutral-800 dark:text-neutral-300"
                 >
                   <span>Explore Projects</span>
-                  <ArrowRight class="h-3.5 w-3.5" />
+                  <ArrowRight class="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 </NuxtLink>
               </Magnetic>
 
-              <div class="flex items-center gap-2 pl-1">
+              <div class="flex shrink-0 items-center gap-1.5 sm:gap-2 sm:pl-1">
                 <Magnetic v-if="profile.socialLinks.github" :strength="0.12" :range="40" :only-on-hover="true" :spring-options="{ stiffness: 140, damping: 20 }">
                   <a
                     :href="profile.socialLinks.github"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 text-neutral-600 transition-colors duration-200 hover:border-[#0ea5e9] hover:text-[#0ea5e9] dark:border-neutral-800 dark:text-neutral-400"
+                    class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-neutral-200 text-neutral-600 transition-colors duration-200 hover:border-[#0ea5e9] hover:text-[#0ea5e9] sm:h-8 sm:w-8 dark:border-neutral-800 dark:text-neutral-400"
                   >
-                    <Github class="h-4 w-4" />
+                    <Github class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </a>
                 </Magnetic>
                 <Magnetic v-if="profile.socialLinks.linkedin" :strength="0.12" :range="40" :only-on-hover="true" :spring-options="{ stiffness: 140, damping: 20 }">
@@ -102,18 +102,9 @@ const highlightStats = computed(() => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 text-neutral-600 transition-colors duration-200 hover:border-[#0ea5e9] hover:text-[#0ea5e9] dark:border-neutral-800 dark:text-neutral-400"
+                    class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-neutral-200 text-neutral-600 transition-colors duration-200 hover:border-[#0ea5e9] hover:text-[#0ea5e9] sm:h-8 sm:w-8 dark:border-neutral-800 dark:text-neutral-400"
                   >
-                    <Linkedin class="h-4 w-4" />
-                  </a>
-                </Magnetic>
-                <Magnetic v-if="profile.socialLinks.email" :strength="0.12" :range="40" :only-on-hover="true" :spring-options="{ stiffness: 140, damping: 20 }">
-                  <a
-                    :href="`mailto:${profile.socialLinks.email}`"
-                    aria-label="Email"
-                    class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 text-neutral-600 transition-colors duration-200 hover:border-[#0ea5e9] hover:text-[#0ea5e9] dark:border-neutral-800 dark:text-neutral-400"
-                  >
-                    <Mail class="h-4 w-4" />
+                    <Linkedin class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </a>
                 </Magnetic>
               </div>

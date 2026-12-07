@@ -8,6 +8,7 @@ import {
   normalizeExperiences,
   normalizeTechStack,
   normalizeCertifications,
+  buildWhatsappUrl,
   getPortfolioContent
 } from '~/utils/content'
 
@@ -57,7 +58,16 @@ describe('content helpers', () => {
     expect(profile.name).toBe('Alex')
     expect(profile.monogram).toBe('AL')
     expect(profile.highlights).toEqual([])
-    expect(profile.socialLinks).toEqual({ github: '', linkedin: '', email: '', scheduleUrl: '' })
+    expect(profile.socialLinks).toEqual({
+      github: '',
+      linkedin: '',
+      email: '',
+      whatsapp: '',
+      scheduleUrl: ''
+    })
+    expect(buildWhatsappUrl('0812-3456-7890')).toBe('https://wa.me/6281234567890')
+    expect(buildWhatsappUrl('https://wa.me/6281234567890')).toBe('https://wa.me/6281234567890')
+    expect(buildWhatsappUrl('')).toBe('')
 
     const projects = normalizeProjects([{ title: 'Minimal', summary: 'Test' }])
     expect(projects[0].liveUrl).toBe('')

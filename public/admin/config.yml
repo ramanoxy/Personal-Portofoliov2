@@ -39,6 +39,7 @@ collections:
               - { label: "GitHub URL", name: "github", widget: "string", required: false }
               - { label: "LinkedIn URL", name: "linkedin", widget: "string", required: false }
               - { label: "Email", name: "email", widget: "string", required: false }
+              - { label: "WhatsApp (Number or wa.me URL)", name: "whatsapp", widget: "string", required: false }
               - { label: "Schedule Call URL", name: "scheduleUrl", widget: "string", required: false }
 
       - name: "experiences"
