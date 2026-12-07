@@ -110,7 +110,7 @@ const activeCert = ref<CertificationItem | null>(null)
       <Fade :delay="60" :in-view="true" :in-view-once="true">
         <section class="border-t border-neutral-200/80 pt-10 dark:border-neutral-800/80">
           <SectionHeading title="About" />
-          <div class="space-y-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+          <div class="space-y-3 text-justify text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
             <p v-for="(paragraph, idx) in profile.bio" :key="idx">
               {{ paragraph }}
             </p>
