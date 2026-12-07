@@ -77,8 +77,8 @@ describe('UI primitives', () => {
     expect(animateSpy).toHaveBeenCalledWith(
       expect.objectContaining({
         clipPath: [
-          'polygon(100% 0%, 100% 0%, 100% 0%)',
-          'polygon(100% 0%, -100% 0%, 100% 200%)'
+          'polygon(-20% 0%, 0% 0%, -20% 100%, -20% 100%)',
+          'polygon(0% 0%, 120% 0%, 100% 100%, 0% 100%)'
         ]
       }),
       expect.objectContaining({
