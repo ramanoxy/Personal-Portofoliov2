@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue'
-import { X, ExternalLink } from 'lucide-vue-next'
+import UiIcon from '~/components/UiIcon.vue'
 
 const props = defineProps<{
   isOpen: boolean
@@ -66,7 +66,7 @@ onUnmounted(() => {
               class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-neutral-200 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:border-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
               @click="emit('close')"
             >
-              <X class="h-4 w-4" />
+              <UiIcon name="x" icon-class="h-4 w-4" />
             </button>
           </div>
 
@@ -82,7 +82,7 @@ onUnmounted(() => {
               class="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 px-3 py-1.5 text-xs font-medium text-neutral-700 transition-colors hover:border-[#0ea5e9] hover:text-[#0ea5e9] dark:border-neutral-800 dark:text-neutral-300"
             >
               <span>View credential</span>
-              <ExternalLink class="h-3.5 w-3.5" />
+              <UiIcon name="external-link" icon-class="h-3.5 w-3.5" />
             </a>
           </div>
         </div>

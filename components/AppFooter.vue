@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ArrowUp, Mail, MessageCircle, Github, Linkedin, ArrowUpRight } from 'lucide-vue-next'
+import UiIcon from '~/components/UiIcon.vue'
 import { buildWhatsappUrl, type ProfileData } from '~/utils/content'
 
 const props = defineProps<{
@@ -15,32 +15,38 @@ function scrollToTop() {
 </script>
 
 <template>
-  <footer class="mt-12 border-t border-neutral-200 py-8 sm:mt-16 sm:py-12 dark:border-neutral-800">
+  <footer class="mt-12 border-t border-neutral-200 py-10 sm:mt-16 sm:py-14 dark:border-neutral-800">
     <div class="mx-auto max-w-3xl px-4 sm:px-6">
-      <div class="mb-8">
-        <p class="font-mono text-sm font-bold uppercase tracking-[0.14em] text-neutral-900 sm:text-base dark:text-neutral-100">
-          Let's Work Together
-        </p>
-        <p class="mt-2 max-w-lg text-sm text-neutral-600 dark:text-neutral-400">
-          Open to fullstack engineering roles, freelance builds, and technical collaborations.
-        </p>
+      <div class="mb-10 grid gap-6 sm:grid-cols-2 sm:items-start sm:gap-8">
+        <div>
+          <h2 class="text-2xl font-light tracking-tight text-neutral-900 sm:text-3xl dark:text-neutral-50">
+            Let's work together.
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
+            I'm available for full-stack web projects, internships, and collaborative software engineering opportunities. Feel free to reach out anytime.
+          </p>
+        </div>
 
-        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+        <div class="space-y-3">
           <a
             v-if="profile.socialLinks.email"
             :href="`mailto:${profile.socialLinks.email}`"
-            class="group flex items-center justify-between rounded-xl border border-dashed border-neutral-300 p-3.5 transition-colors hover:border-[#0ea5e9] dark:border-neutral-700 dark:hover:border-[#0ea5e9]"
+            class="group flex items-center justify-between gap-3 rounded-2xl border border-neutral-200 bg-white p-3.5 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#0a0a0a] dark:hover:border-neutral-600"
           >
-            <div class="min-w-0">
-              <span class="block font-mono text-[10px] uppercase tracking-wider text-neutral-500">Email</span>
-              <span class="mt-0.5 block truncate text-sm font-medium text-neutral-900 dark:text-neutral-100">
-                {{ profile.socialLinks.email }}
+            <div class="flex min-w-0 items-center gap-3.5">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-800 dark:bg-neutral-900 dark:text-neutral-200">
+                <UiIcon name="mail" icon-class="h-4 w-4" />
               </span>
+              <div class="min-w-0">
+                <span class="block font-mono text-[10px] font-medium uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+                  Email
+                </span>
+                <span class="mt-0.5 block truncate text-sm font-medium text-neutral-900 dark:text-neutral-100">
+                  {{ profile.socialLinks.email }}
+                </span>
+              </div>
             </div>
-            <div class="flex shrink-0 items-center gap-1.5 pl-3">
-              <Mail class="h-4 w-4 text-[#0ea5e9]" />
-              <ArrowUpRight class="h-3.5 w-3.5 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0ea5e9]" />
-            </div>
+            <UiIcon name="chevron-right" icon-class="h-4 w-4 text-neutral-400 transition-colors group-hover:text-neutral-900 dark:group-hover:text-neutral-100" />
           </a>
 
           <a
@@ -48,23 +54,27 @@ function scrollToTop() {
             :href="whatsappHref"
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex items-center justify-between rounded-xl border border-dashed border-neutral-300 p-3.5 transition-colors hover:border-emerald-500 dark:border-neutral-700 dark:hover:border-emerald-500"
+            class="group flex items-center justify-between gap-3 rounded-2xl border border-neutral-200 bg-white p-3.5 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#0a0a0a] dark:hover:border-neutral-600"
           >
-            <div class="min-w-0">
-              <span class="block font-mono text-[10px] uppercase tracking-wider text-neutral-500">WhatsApp</span>
-              <span class="mt-0.5 block text-sm font-medium text-neutral-900 dark:text-neutral-100">
-                Chat on WhatsApp
+            <div class="flex min-w-0 items-center gap-3.5">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-800 dark:bg-neutral-900 dark:text-neutral-200">
+                <UiIcon name="message-circle" icon-class="h-4 w-4" />
               </span>
+              <div class="min-w-0">
+                <span class="block font-mono text-[10px] font-medium uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+                  WhatsApp
+                </span>
+                <span class="mt-0.5 block truncate text-sm font-medium text-neutral-900 dark:text-neutral-100">
+                  Chat on WhatsApp
+                </span>
+              </div>
             </div>
-            <div class="flex shrink-0 items-center gap-1.5 pl-3">
-              <MessageCircle class="h-4 w-4 text-emerald-500" />
-              <ArrowUpRight class="h-3.5 w-3.5 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-500" />
-            </div>
+            <UiIcon name="chevron-right" icon-class="h-4 w-4 text-neutral-400 transition-colors group-hover:text-neutral-900 dark:group-hover:text-neutral-100" />
           </a>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-neutral-200/80 pt-6 text-xs text-neutral-500 dark:border-neutral-800/80 dark:text-neutral-400">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-neutral-200 pt-6 text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
         <span>© {{ new Date().getFullYear() }} {{ profile.name }}.</span>
         <div class="flex items-center gap-4">
           <a
@@ -75,7 +85,7 @@ function scrollToTop() {
             aria-label="GitHub"
             class="hover:text-neutral-900 dark:hover:text-neutral-100"
           >
-            <Github class="h-4 w-4" />
+            <UiIcon name="github" icon-class="h-4 w-4" />
           </a>
           <a
             v-if="profile.socialLinks.linkedin"
@@ -85,7 +95,7 @@ function scrollToTop() {
             aria-label="LinkedIn"
             class="hover:text-neutral-900 dark:hover:text-neutral-100"
           >
-            <Linkedin class="h-4 w-4" />
+            <UiIcon name="linkedin" icon-class="h-4 w-4" />
           </a>
           <button
             type="button"
@@ -93,7 +103,7 @@ function scrollToTop() {
             @click="scrollToTop"
           >
             <span>Back to top</span>
-            <ArrowUp class="h-3.5 w-3.5" />
+            <UiIcon name="arrow-up" icon-class="h-3.5 w-3.5" />
           </button>
         </div>
       </div>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick } from 'vue'
-import { Sun, Moon } from 'lucide-vue-next'
+import UiIcon from '~/components/UiIcon.vue'
 
 const colorMode = useColorMode()
 const mounted = ref(false)
@@ -63,8 +63,8 @@ async function toggleTheme() {
     @click="toggleTheme"
   >
     <template v-if="mounted">
-      <Sun v-if="isDark" class="h-4 w-4" />
-      <Moon v-else class="h-4 w-4" />
+      <UiIcon v-if="isDark" name="sun" icon-class="h-4 w-4" />
+      <UiIcon v-else name="moon" icon-class="h-4 w-4" />
     </template>
     <span v-else class="h-4 w-4" />
   </button>

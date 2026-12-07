@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive } from 'vue'
-import { Code2 } from 'lucide-vue-next'
+import UiIcon from '~/components/UiIcon.vue'
 import type { TechStackItem } from '~/utils/content'
 import { getTechLogoUrl } from '~/utils/techIcons'
 
@@ -43,7 +43,7 @@ function logoUrl(name: string): string {
             loading="lazy"
             @error="failedIcons[item.name] = true"
           />
-          <Code2 v-else class="h-3.5 w-3.5 shrink-0 text-[#0ea5e9]" aria-hidden="true" />
+          <UiIcon v-else name="code-2" icon-class="h-3.5 w-3.5 shrink-0 text-[#0ea5e9]" aria-hidden="true" />
           <span>{{ item.name }}</span>
         </span>
       </template>
@@ -64,7 +64,7 @@ function logoUrl(name: string): string {
             loading="lazy"
             @error="failedIcons[item.name] = true"
           />
-          <Code2 v-else class="h-3.5 w-3.5 shrink-0 text-[#0ea5e9]" aria-hidden="true" />
+          <UiIcon v-else name="code-2" icon-class="h-3.5 w-3.5 shrink-0 text-[#0ea5e9]" aria-hidden="true" />
           <span>{{ item.name }}</span>
         </span>
       </template>

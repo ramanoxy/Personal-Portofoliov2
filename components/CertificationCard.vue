@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ExternalLink, Maximize2 } from 'lucide-vue-next'
+import UiIcon from '~/components/UiIcon.vue'
 import type { CertificationItem } from '~/utils/content'
 
 defineProps<{
@@ -30,7 +30,7 @@ const emit = defineEmits<{
         <span
           class="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded bg-black/75 px-2 py-0.5 font-mono text-[10px] text-white opacity-0 transition-opacity group-hover:opacity-100"
         >
-          <Maximize2 class="h-3 w-3" />
+          <UiIcon name="maximize-2" icon-class="h-3 w-3" />
           Zoom
         </span>
       </button>
@@ -51,7 +51,7 @@ const emit = defineEmits<{
         class="inline-flex items-center gap-1 text-xs font-medium text-neutral-700 transition-colors hover:text-[#0ea5e9] dark:text-neutral-300 dark:hover:text-[#0ea5e9]"
       >
         <span>View credential</span>
-        <ExternalLink class="h-3 w-3" />
+        <UiIcon name="external-link" icon-class="h-3 w-3" />
       </a>
     </div>
   </article>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ArrowUpRight, Github } from 'lucide-vue-next'
 import { Tilt, TiltContent } from '@animate-ui/vue/primitives/effects/tilt'
+import UiIcon from '~/components/UiIcon.vue'
 import type { ProjectItem } from '~/utils/content'
 
 defineProps<{
@@ -57,7 +57,7 @@ defineProps<{
               class="inline-flex items-center gap-1 font-medium text-neutral-900 transition-colors hover:text-[#0ea5e9] dark:text-neutral-100 dark:hover:text-[#0ea5e9]"
             >
               <span>Live</span>
-              <ArrowUpRight class="h-3.5 w-3.5" />
+              <UiIcon name="arrow-up-right" icon-class="h-3.5 w-3.5" />
             </a>
             <a
               v-if="project.repoUrl"
@@ -66,7 +66,7 @@ defineProps<{
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1 font-medium text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
             >
-              <Github class="h-3.5 w-3.5" />
+              <UiIcon name="github" icon-class="h-3.5 w-3.5" />
               <span>Repo</span>
             </a>
           </div>

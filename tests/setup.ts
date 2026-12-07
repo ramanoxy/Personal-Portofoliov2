@@ -26,4 +26,18 @@ if (typeof window !== 'undefined') {
       disconnect() {}
     }
   }
+
+  if (!globalThis.IntersectionObserver) {
+    globalThis.IntersectionObserver = class IntersectionObserver {
+      readonly root = null
+      readonly rootMargin = ''
+      readonly thresholds = []
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return []
+      }
+    } as unknown as typeof IntersectionObserver
+  }
 }

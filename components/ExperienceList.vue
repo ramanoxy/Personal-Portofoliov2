@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ChevronDown } from 'lucide-vue-next'
+import UiIcon from '~/components/UiIcon.vue'
 import {
   AccordionRoot,
   AccordionItem,
@@ -55,9 +55,10 @@ const defaultValue = computed(() => (props.items.length > 0 ? 'exp-0' : undefine
               </p>
             </div>
 
-            <ChevronDown
+            <UiIcon
               v-if="exp.description"
-              class="mt-1 h-4 w-4 shrink-0 text-neutral-400 transition-transform duration-200 group-data-[state=open]:rotate-180 group-data-[state=open]:text-neutral-900 dark:group-data-[state=open]:text-neutral-100"
+              name="chevron-down"
+              icon-class="mt-1 h-4 w-4 shrink-0 text-neutral-400 transition-transform duration-200 group-data-[state=open]:rotate-180 group-data-[state=open]:text-neutral-900 dark:group-data-[state=open]:text-neutral-100"
             />
           </div>
         </AccordionTrigger>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight } from 'lucide-vue-next'
+import UiIcon from '~/components/UiIcon.vue'
 
 defineProps<{
   id?: string
@@ -20,7 +20,7 @@ defineProps<{
       class="inline-flex items-center gap-1 text-xs font-medium text-neutral-600 transition-colors hover:text-[#0ea5e9] dark:text-neutral-400 dark:hover:text-[#0ea5e9]"
     >
       <span>{{ actionLabel }}</span>
-      <ArrowRight class="h-3.5 w-3.5" />
+      <UiIcon name="arrow-right" icon-class="h-3.5 w-3.5" />
     </NuxtLink>
   </div>
 </template>

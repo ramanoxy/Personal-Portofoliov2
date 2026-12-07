@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { ArrowLeft } from 'lucide-vue-next'
+import UiIcon from '~/components/UiIcon.vue'
 import ProjectCard from '~/components/ProjectCard.vue'
 import { getPortfolioContent, filterProjects, paginateItems } from '~/utils/content'
 
@@ -31,7 +31,7 @@ function selectCategory(category: string) {
         to="/"
         class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 transition-colors hover:text-[#0ea5e9] dark:text-neutral-400"
       >
-        <ArrowLeft class="h-3.5 w-3.5" />
+        <UiIcon name="arrow-left" icon-class="h-3.5 w-3.5" />
         <span>Back to Home</span>
       </NuxtLink>
 

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { ArrowRight, ChevronRight, Github, Linkedin, Mail, BadgeCheck } from 'lucide-vue-next'
 import { Blur } from '@animate-ui/vue/primitives/effects/blur'
 import { Fade } from '@animate-ui/vue/primitives/effects/fade'
 import { Slide } from '@animate-ui/vue/primitives/effects/slide'
 import { Magnetic } from '@animate-ui/vue/primitives/effects/magnetic'
 import { Tilt, TiltContent } from '@animate-ui/vue/primitives/effects/tilt'
+import UiIcon from '~/components/UiIcon.vue'
 import { getPortfolioContent, type CertificationItem } from '~/utils/content'
 
 const { profile, experiences, projects, techStack, certifications } = getPortfolioContent()
@@ -49,7 +49,7 @@ const highlightStats = computed(() => {
               <div class="min-w-0 flex-1">
                 <h1 class="text-base font-bold tracking-tight leading-snug text-neutral-900 sm:text-2xl dark:text-neutral-50">
                   {{ profile.name }}
-                  <BadgeCheck class="ml-1 inline-block h-4 w-4 -translate-y-0.5 text-[#0ea5e9] sm:h-5 sm:w-5" aria-label="Verified profile" />
+                  <UiIcon name="badge-check" icon-class="ml-1 inline-block h-4 w-4 -translate-y-0.5 text-[#0ea5e9] sm:h-5 sm:w-5" aria-label="Verified profile" />
                 </h1>
                 <p class="mt-1 text-xs leading-relaxed text-neutral-500 sm:text-sm dark:text-neutral-400">
                   {{ profile.tagline }}
@@ -70,7 +70,7 @@ const highlightStats = computed(() => {
                   class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-neutral-900 px-3 py-1.5 text-[11px] font-medium text-white transition-opacity duration-200 hover:opacity-90 sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs dark:bg-white dark:text-neutral-900"
                 >
                   <span>View Resume</span>
-                  <ChevronRight class="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                  <UiIcon name="chevron-right" icon-class="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 </a>
               </Magnetic>
 
@@ -80,7 +80,7 @@ const highlightStats = computed(() => {
                   class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-neutral-200 px-2.5 py-1.5 text-[11px] font-medium text-neutral-700 transition-colors duration-200 hover:border-neutral-400 sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-xs dark:border-neutral-800 dark:text-neutral-300"
                 >
                   <span>Explore Projects</span>
-                  <ArrowRight class="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                  <UiIcon name="arrow-right" icon-class="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 </NuxtLink>
               </Magnetic>
 
@@ -93,7 +93,7 @@ const highlightStats = computed(() => {
                     aria-label="GitHub"
                     class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-neutral-200 text-neutral-600 transition-colors duration-200 hover:border-[#0ea5e9] hover:text-[#0ea5e9] sm:h-8 sm:w-8 dark:border-neutral-800 dark:text-neutral-400"
                   >
-                    <Github class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                    <UiIcon name="github" icon-class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </a>
                 </Magnetic>
                 <Magnetic v-if="profile.socialLinks.linkedin" :strength="0.12" :range="40" :only-on-hover="true" :spring-options="{ stiffness: 140, damping: 20 }">
@@ -104,7 +104,7 @@ const highlightStats = computed(() => {
                     aria-label="LinkedIn"
                     class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-neutral-200 text-neutral-600 transition-colors duration-200 hover:border-[#0ea5e9] hover:text-[#0ea5e9] sm:h-8 sm:w-8 dark:border-neutral-800 dark:text-neutral-400"
                   >
-                    <Linkedin class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                    <UiIcon name="linkedin" icon-class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </a>
                 </Magnetic>
               </div>
