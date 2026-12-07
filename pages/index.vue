@@ -26,24 +26,24 @@ const activeCert = ref<CertificationItem | null>(null)
     <Slide direction="up" :offset="14">
       <Fade>
         <section class="space-y-5">
-          <ProfileAvatar
-            :stylized-src="profile.avatarStylized"
-            :photo-src="profile.avatarPhoto"
-            :alt="profile.name"
-            :availability-text="profile.availabilityText"
-            :is-available="profile.isAvailable"
-          />
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+            <ProfileAvatar
+              :stylized-src="profile.avatarStylized"
+              :photo-src="profile.avatarPhoto"
+              :alt="profile.name"
+            />
 
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 sm:text-3xl">
-                {{ profile.name }}
-              </h1>
-              <BadgeCheck class="h-5 w-5 text-[#0ea5e9]" aria-label="Verified profile" />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <h1 class="text-xl font-bold tracking-tight leading-snug text-neutral-900 dark:text-neutral-50 sm:text-2xl">
+                  {{ profile.name }}
+                </h1>
+                <BadgeCheck class="h-5 w-5 shrink-0 text-[#0ea5e9]" aria-label="Verified profile" />
+              </div>
+              <p class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+                {{ profile.tagline }}
+              </p>
             </div>
-            <p class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
-              {{ profile.tagline }}
-            </p>
           </div>
 
           <p class="text-lg font-medium tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-xl">
