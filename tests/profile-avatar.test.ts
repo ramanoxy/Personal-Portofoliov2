@@ -17,10 +17,13 @@ describe('Home components', () => {
 
     const btn = wrapper.find('button[data-testid="avatar-reveal-btn"]')
     expect(btn.attributes('aria-pressed')).toBe('false')
+    expect(btn.classes()).toContain('h-28')
     expect(wrapper.text()).toContain('Available for work')
+    expect(wrapper.find('[data-testid="pixel-transition-grid"]').exists()).toBe(false)
 
     await btn.trigger('click')
     expect(btn.attributes('aria-pressed')).toBe('true')
+    expect(wrapper.find('[data-testid="pixel-transition-grid"]').exists()).toBe(true)
   })
 
   it('omits optional Live and Repo links in ProjectCard when empty', () => {
