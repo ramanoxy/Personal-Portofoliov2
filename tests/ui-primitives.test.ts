@@ -1,7 +1,8 @@
-import { describe, it, expect } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { describe, it, expect, vi } from 'vitest'
+import { mount, flushPromises } from '@vue/test-utils'
 import LightboxModal from '~/components/LightboxModal.vue'
 import ContactPopover from '~/components/ContactPopover.vue'
+import ThemeToggle from '~/components/ThemeToggle.vue'
 
 describe('UI primitives', () => {
   it('renders LightboxModal when open and emits close on Escape, button, and backdrop', async () => {
@@ -51,6 +52,39 @@ describe('UI primitives', () => {
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     await wrapper.vm.$nextTick()
     expect(wrapper.find('[data-testid="contact-dialog"]').exists()).toBe(false)
+    wrapper.unmount()
+  })
+
+  it('triggers diagonal chop View Transition when toggling theme in ThemeToggle', async () => {
+    const colorMode = { value: 'light', preference: 'light' }
+    ;(globalThis as unknown as { useColorMode?: () => typeof colorMode }).useColorMode = () => colorMode
+
+    const animateSpy = vi.fn()
+    document.documentElement.animate = animateSpy
+    const startViewTransitionSpy = vi.fn((cb: () => void | Promise<void>) => {
+      const ready = Promise.resolve(cb())
+      return { ready }
+    })
+    ;(document as unknown as { startViewTransition?: typeof startViewTransitionSpy }).startViewTransition =
+      startViewTransitionSpy
+
+    const wrapper = mount(ThemeToggle)
+    await wrapper.find('button[data-testid="theme-toggle-btn"]').trigger('click')
+    await flushPromises()
+
+    expect(startViewTransitionSpy).toHaveBeenCalledTimes(1)
+    expect(colorMode.preference).toBe('dark')
+    expect(animateSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        clipPath: [
+          'polygon(100% 0%, 100% 0%, 100% 0%)',
+          'polygon(100% 0%, -100% 0%, 100% 200%)'
+        ]
+      }),
+      expect.objectContaining({
+        pseudoElement: '::view-transition-new(root)'
+      })
+    )
     wrapper.unmount()
   })
 })
