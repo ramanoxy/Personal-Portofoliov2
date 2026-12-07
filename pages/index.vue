@@ -21,6 +21,15 @@ const featuredCertifications = computed(() => {
 })
 
 const activeCert = ref<CertificationItem | null>(null)
+
+const highlightStats = computed(() => {
+  if (profile.highlights.length > 0) return profile.highlights
+  return [
+    { value: `${projects.length}+`, label: 'Featured Projects' },
+    { value: `${certifications.length}+`, label: 'Certificates' },
+    { value: `${techStack.length}+`, label: 'Tech Stacks' }
+  ]
+})
 </script>
 
 <template>
@@ -30,7 +39,7 @@ const activeCert = ref<CertificationItem | null>(null)
       <Slide direction="up" :offset="24">
         <Fade>
           <section class="space-y-5">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+            <div class="flex flex-row items-center gap-3.5 sm:gap-5">
               <ProfileAvatar
                 :stylized-src="profile.avatarStylized"
                 :photo-src="profile.avatarPhoto"
@@ -38,13 +47,13 @@ const activeCert = ref<CertificationItem | null>(null)
               />
 
               <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-2">
-                  <h1 class="text-xl font-bold tracking-tight leading-snug text-neutral-900 dark:text-neutral-50 sm:text-2xl">
+                <div class="flex items-start gap-1.5 sm:items-center sm:gap-2">
+                  <h1 class="text-base font-bold tracking-tight leading-snug text-neutral-900 sm:text-2xl dark:text-neutral-50">
                     {{ profile.name }}
                   </h1>
-                  <BadgeCheck class="h-5 w-5 shrink-0 text-[#0ea5e9]" aria-label="Verified profile" />
+                  <BadgeCheck class="mt-0.5 h-4 w-4 shrink-0 text-[#0ea5e9] sm:mt-0 sm:h-5 sm:w-5" aria-label="Verified profile" />
                 </div>
-                <p class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+                <p class="mt-1 text-xs leading-relaxed text-neutral-500 sm:text-sm dark:text-neutral-400">
                   {{ profile.tagline }}
                 </p>
               </div>
@@ -114,11 +123,11 @@ const activeCert = ref<CertificationItem | null>(null)
 
             <!-- Highlight Stat Cards -->
             <div
-              v-if="profile.highlights.length"
+              v-if="highlightStats.length"
               class="grid grid-cols-3 gap-2 pt-4 sm:gap-3"
             >
               <Tilt
-                v-for="stat in profile.highlights"
+                v-for="stat in highlightStats"
                 :key="stat.label"
                 :max-tilt="8"
                 :perspective="800"

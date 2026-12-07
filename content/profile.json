@@ -6,18 +6,18 @@
   "availabilityText": "Open to internships & collaborations",
   "isAvailable": true,
   "bio": [
-    "I'm Alif Fathi Athallah Ramadhan Sya'roni, an Informatics student with a strong passion for full-stack web development.",
-    "My primary focus is building resilient, responsive, and accessible web applications while continuously strengthening my foundations in computer science and software engineering. I also actively explore Artificial Intelligence integration to create more interactive and intelligent applications.",
-    "Through practical and independent projects, I consistently apply a solution-oriented approach: understanding user needs, designing intuitive interfaces, and writing clean, well-structured, and scalable code."
+    "I am Alif Fathi Athallah Ramadhan Sya'roni, a computer science student with a strong passion for full-stack web development.",
+    "My main focus is on building robust, responsive, and accessible web applications, while continually strengthening my foundations in computer science and software engineering. I also love exploring AI integration to create more interactive and smart apps.",
+    "Through various practical and independent projects, I always try to apply a solution-based approach: understanding user needs, designing intuitive interfaces, and writing clean, structured, and measurable code."
   ],
   "highlights": [
     { "value": "3+", "label": "Featured Projects" },
     { "value": "7+", "label": "Certificates" },
     { "value": "11+", "label": "Tech Stacks" }
   ],
-  "avatarStylized": "/images/avatar-stylized.svg",
+  "avatarStylized": "/images/uploads/2213f1b1fa2f79a0e7096bcc02d70b11.jpg",
   "avatarPhoto": "/images/avatar-photo.svg",
-  "resumeUrl": "/resume.pdf",
+  "resumeUrl": "",
   "socialLinks": {
     "github": "https://github.com/ramanoxy",
     "linkedin": "https://www.linkedin.com/in/alif-fathi-athallah-ramadhan-sya-roni-34b89b364/",
