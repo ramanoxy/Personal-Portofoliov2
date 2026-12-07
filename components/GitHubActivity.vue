@@ -55,12 +55,12 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="rounded-xl border border-dashed border-neutral-300 bg-white p-4 sm:p-5 dark:border-neutral-800 dark:bg-[#0a0a0a]">
+  <div class="rounded-xl border border-dashed border-neutral-300 bg-white p-3.5 sm:p-4 dark:border-neutral-800 dark:bg-[#0a0a0a]">
     <div class="overflow-x-auto pb-1">
-      <div class="min-w-[600px] w-full">
+      <div class="inline-block min-w-max">
         <!-- Month labels (Jan - Dec) -->
-        <div class="mb-2 flex text-neutral-400 dark:text-neutral-500">
-          <div class="relative h-4 w-full">
+        <div class="mb-1.5 flex text-neutral-400 dark:text-neutral-500">
+          <div class="relative h-3.5 w-full">
             <span
               v-for="m in grid.monthLabels"
               :key="`${m.label}-${m.weekIndex}`"
@@ -72,12 +72,12 @@ onMounted(async () => {
           </div>
         </div>
 
-        <!-- Full-width Jan - Dec contribution square grid -->
-        <div class="flex w-full gap-[3px]">
+        <!-- Jan - Dec contribution square grid -->
+        <div class="flex gap-[2px] sm:gap-[2.5px]">
           <div
             v-for="(week, wIdx) in grid.weeks"
             :key="wIdx"
-            class="flex flex-1 flex-col gap-[3px]"
+            class="flex flex-col gap-[2px] sm:gap-[2.5px]"
           >
             <button
               v-for="(day, dIdx) in week"
@@ -86,7 +86,7 @@ onMounted(async () => {
               data-testid="gh-cell"
               :title="`${day.count} contributions on ${day.date}`"
               :aria-label="`${day.count} contributions on ${day.date}`"
-              class="gh-cell h-3.5 w-full rounded-[2px] transition-transform duration-150 hover:scale-125 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#0ea5e9] sm:h-4 motion-reduce:animate-none motion-reduce:hover:scale-100"
+              class="gh-cell h-[9px] w-[9px] rounded-[2px] transition-transform duration-150 hover:scale-125 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#0ea5e9] sm:h-[10px] sm:w-[10px] motion-reduce:animate-none motion-reduce:hover:scale-100"
               :class="levelClasses[day.level]"
               :style="{ animationDelay: `${Math.min(wIdx * 8 + dIdx * 6, 420)}ms` }"
               @mouseenter="hoveredDay = day"
@@ -99,8 +99,8 @@ onMounted(async () => {
       </div>
     </div>
 
-    <!-- Footer summary + legend -->
-    <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+    <!-- Compact footer summary + legend -->
+    <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
       <p class="font-mono text-[11px]">
         <template v-if="hoveredDay">
           <span class="font-medium text-neutral-900 dark:text-neutral-100">{{ hoveredDay.count }} contributions</span>
@@ -116,7 +116,7 @@ onMounted(async () => {
         <span
           v-for="lvl in ([0, 1, 2, 3, 4] as const)"
           :key="lvl"
-          class="h-3 w-3 rounded-[2px]"
+          class="h-2.5 w-2.5 rounded-[2px]"
           :class="levelClasses[lvl]"
           aria-hidden="true"
         />

@@ -115,7 +115,7 @@ const activeCert = ref<CertificationItem | null>(null)
             <!-- Highlight Stat Cards -->
             <div
               v-if="profile.highlights.length"
-              class="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-3"
+              class="grid grid-cols-3 gap-2 pt-4 sm:gap-3"
             >
               <Tilt
                 v-for="stat in profile.highlights"
@@ -125,9 +125,9 @@ const activeCert = ref<CertificationItem | null>(null)
               >
                 <TiltContent>
                   <div
-                    class="rounded-xl border border-neutral-200 bg-white p-4 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#0a0a0a] dark:hover:border-neutral-600"
+                    class="h-full rounded-xl border border-neutral-200 bg-white p-3 transition-colors hover:border-neutral-400 sm:p-4 dark:border-neutral-800 dark:bg-[#0a0a0a] dark:hover:border-neutral-600"
                   >
-                    <p class="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50">
+                    <p class="text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl dark:text-neutral-50">
                       <template v-if="stat.value.endsWith('+')">
                         <span>{{ stat.value.slice(0, -1) }}</span><span class="text-[#0ea5e9]">+</span>
                       </template>
@@ -135,7 +135,7 @@ const activeCert = ref<CertificationItem | null>(null)
                         {{ stat.value }}
                       </template>
                     </p>
-                    <p class="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                    <p class="mt-1 text-[11px] leading-snug text-neutral-500 sm:text-xs dark:text-neutral-400">
                       {{ stat.label }}
                     </p>
                   </div>

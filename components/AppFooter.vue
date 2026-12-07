@@ -12,8 +12,8 @@ function scrollToTop() {
 </script>
 
 <template>
-  <footer class="mt-16 border-t border-neutral-200 py-12 dark:border-neutral-800">
-    <div class="mx-auto max-w-3xl px-5 sm:px-6">
+  <footer class="mt-12 border-t border-neutral-200 py-8 sm:mt-16 sm:py-12 dark:border-neutral-800">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
       <div class="mb-8">
         <p class="font-mono text-xs uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
           Let's Work Together
