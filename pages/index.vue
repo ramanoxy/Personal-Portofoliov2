@@ -47,12 +47,10 @@ const highlightStats = computed(() => {
               />
 
               <div class="min-w-0 flex-1">
-                <div class="flex items-start gap-1.5 sm:items-center sm:gap-2">
-                  <h1 class="text-base font-bold tracking-tight leading-snug text-neutral-900 sm:text-2xl dark:text-neutral-50">
-                    {{ profile.name }}
-                  </h1>
-                  <BadgeCheck class="mt-0.5 h-4 w-4 shrink-0 text-[#0ea5e9] sm:mt-0 sm:h-5 sm:w-5" aria-label="Verified profile" />
-                </div>
+                <h1 class="text-base font-bold tracking-tight leading-snug text-neutral-900 sm:text-2xl dark:text-neutral-50">
+                  {{ profile.name }}
+                  <BadgeCheck class="ml-1 inline-block h-4 w-4 -translate-y-0.5 text-[#0ea5e9] sm:h-5 sm:w-5" aria-label="Verified profile" />
+                </h1>
                 <p class="mt-1 text-xs leading-relaxed text-neutral-500 sm:text-sm dark:text-neutral-400">
                   {{ profile.tagline }}
                 </p>
