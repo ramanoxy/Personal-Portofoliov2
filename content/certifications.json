@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "title": "AWS Certified Cloud Practitioner",
+      "issuer": "Amazon Web Services",
+      "date": "2024",
+      "credentialUrl": "https://aws.amazon.com/verification",
+      "image": "/images/cert-placeholder.svg",
+      "featured": true,
+      "order": 1
+    },
+    {
+      "title": "Meta Full-Stack Engineer Specialization",
+      "issuer": "Coursera · Meta",
+      "date": "2023",
+      "credentialUrl": "https://coursera.org/verify",
+      "image": "/images/cert-placeholder.svg",
+      "featured": true,
+      "order": 2
+    },
+    {
+      "title": "PostgreSQL Performance & Indexing",
+      "issuer": "DataCamp",
+      "date": "2023",
+      "credentialUrl": "https://datacamp.com/verify",
+      "image": "/images/cert-placeholder.svg",
+      "featured": false,
+      "order": 3
+    },
+    {
+      "title": "TypeScript Advanced Patterns",
+      "issuer": "Total TypeScript",
+      "date": "2022",
+      "credentialUrl": "",
+      "image": "/images/cert-placeholder.svg",
+      "featured": false,
+      "order": 4
+    }
+  ]
+}

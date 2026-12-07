@@ -1,0 +1,21 @@
+{
+  "name": "Alex Pratama",
+  "monogram": "AP",
+  "tagline": "Fullstack Web Developer · UI Systems · Cloud Architecture",
+  "headline": "I Build, Ship & Scale Web Products.",
+  "availabilityText": "Available for work",
+  "isAvailable": true,
+  "bio": [
+    "I'm a fullstack developer focused on crafting fast, minimalist, and maintainable web applications from database schema to polished interface.",
+    "Over the past few years I've built SaaS dashboards, internal tools, and high-conversion marketing sites using Vue, Nuxt, TypeScript, Node.js, and PostgreSQL."
+  ],
+  "avatarStylized": "/images/avatar-stylized.svg",
+  "avatarPhoto": "/images/avatar-photo.svg",
+  "resumeUrl": "/resume.pdf",
+  "socialLinks": {
+    "github": "https://github.com/your-username",
+    "linkedin": "https://linkedin.com/in/your-username",
+    "email": "hello@example.com",
+    "scheduleUrl": "https://cal.com/your-username"
+  }
+}

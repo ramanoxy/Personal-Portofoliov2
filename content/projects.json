@@ -1,0 +1,88 @@
+{
+  "items": [
+    {
+      "title": "PulseMetrics SaaS",
+      "slug": "pulsemetrics-saas",
+      "summary": "Real-time product analytics dashboard with team workspaces, role-based access, and sub-second query caching.",
+      "category": "Fullstack",
+      "techStack": ["Nuxt 3", "TypeScript", "PostgreSQL", "Tailwind CSS"],
+      "thumbnail": "/images/project-placeholder.svg",
+      "liveUrl": "https://example.com/pulsemetrics",
+      "repoUrl": "https://github.com/your-username/pulsemetrics",
+      "featured": true,
+      "order": 1
+    },
+    {
+      "title": "InvoiceFlow CLI & Web",
+      "slug": "invoiceflow",
+      "summary": "Minimalist invoicing tool for freelancers with PDF export, recurring billing schedules, and webhook notifications.",
+      "category": "Fullstack",
+      "techStack": ["Vue 3", "Node.js", "SQLite", "Docker"],
+      "thumbnail": "/images/project-placeholder.svg",
+      "liveUrl": "https://example.com/invoiceflow",
+      "repoUrl": "https://github.com/your-username/invoiceflow",
+      "featured": true,
+      "order": 2
+    },
+    {
+      "title": "MonoUI Component Kit",
+      "slug": "monoui-kit",
+      "summary": "Accessible, keyboard-first Vue 3 UI primitives inspired by Swiss typography and hairline-border aesthetics.",
+      "category": "Frontend",
+      "techStack": ["Vue 3", "Tailwind CSS", "Vitest"],
+      "thumbnail": "/images/project-placeholder.svg",
+      "liveUrl": "https://example.com/monoui",
+      "repoUrl": "https://github.com/your-username/monoui",
+      "featured": true,
+      "order": 3
+    },
+    {
+      "title": "EdgeRate Limiter",
+      "slug": "edgerate-limiter",
+      "summary": "Lightweight sliding-window rate-limiting middleware for Nitro and Express APIs backed by Redis.",
+      "category": "Backend",
+      "techStack": ["TypeScript", "Redis", "Nitro"],
+      "thumbnail": "/images/project-placeholder.svg",
+      "liveUrl": "",
+      "repoUrl": "https://github.com/your-username/edgerate",
+      "featured": true,
+      "order": 4
+    },
+    {
+      "title": "DevNotes Sync",
+      "slug": "devnotes-sync",
+      "summary": "Local-first Markdown note workspace with instant fuzzy search and Git sync.",
+      "category": "Tooling",
+      "techStack": ["Vue 3", "IndexedDB", "Vite"],
+      "thumbnail": "/images/project-placeholder.svg",
+      "liveUrl": "https://example.com/devnotes",
+      "repoUrl": "",
+      "featured": false,
+      "order": 5
+    },
+    {
+      "title": "CommerceHeadless",
+      "slug": "commerce-headless",
+      "summary": "High-speed storefront starter integrating Stripe Checkout, ISR caching, and clean mobile UX.",
+      "category": "Fullstack",
+      "techStack": ["Nuxt 3", "Stripe", "Tailwind CSS"],
+      "thumbnail": "/images/project-placeholder.svg",
+      "liveUrl": "https://example.com/commerce",
+      "repoUrl": "https://github.com/your-username/commerce-headless",
+      "featured": false,
+      "order": 6
+    },
+    {
+      "title": "SchemaGuard Validator",
+      "slug": "schemaguard",
+      "summary": "Zero-dependency runtime payload validator and OpenAPI type generator for TypeScript APIs.",
+      "category": "Backend",
+      "techStack": ["TypeScript", "Node.js", "Vitest"],
+      "thumbnail": "/images/project-placeholder.svg",
+      "liveUrl": "",
+      "repoUrl": "https://github.com/your-username/schemaguard",
+      "featured": false,
+      "order": 7
+    }
+  ]
+}

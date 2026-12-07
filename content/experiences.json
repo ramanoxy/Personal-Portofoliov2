@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "role": "Senior Fullstack Developer",
+      "company": "Studio Digital Nusantara",
+      "period": "2024 — Present",
+      "location": "Remote · Full-time",
+      "description": "Leading architecture and delivery of multi-tenant SaaS web apps using Vue 3, Nuxt, TypeScript, and PostgreSQL.",
+      "order": 1
+    },
+    {
+      "role": "Fullstack Web Developer",
+      "company": "Karya Cloud Labs",
+      "period": "2022 — 2024",
+      "location": "Jakarta · Hybrid",
+      "description": "Built REST & GraphQL APIs, automated CI/CD pipelines, and reduced dashboard bundle size by 38%.",
+      "order": 2
+    },
+    {
+      "role": "Frontend Engineer",
+      "company": "PixelCraft Agency",
+      "period": "2020 — 2022",
+      "location": "Bandung · On-site",
+      "description": "Developed responsive landing pages, design systems, and interactive e-commerce storefronts.",
+      "order": 3
+    }
+  ]
+}
